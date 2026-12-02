@@ -1,0 +1,4 @@
+﻿part_id,part_family,criticality_class,unit_cost,lead_time_days,supplier_id_primary,supplier_risk_class,is_repairable,shelf_life_days,predicted_label,vote,vote_share,vote_tie,nearest_distance,true_label,correct
+T00001,0,0,2500.0,40,0,0,0,0,High cost / Long lead,3/5,0.6,False,0.065,High cost / Long lead,True
+T00002,0,0,1155.82,39,0,0,0,0,High cost / Short lead,3/5,0.6,False,0.0349,Low cost / Short lead,False
+T00003,0,0,800.0,38,0,0,0,0,Low cost / Short lead,5/5,1.0,False,0.0209,Low cost / Short lead,True

@@ -1,0 +1,6 @@
+﻿train_type,HighFOC_HighVar,LowFOC_HighVar,LowFOC_LowVar,HighFOC_LowVar,total
+HighFOC_HighVar,43,0,0,127,170
+LowFOC_HighVar,0,96,167,0,263
+LowFOC_LowVar,0,156,523,0,679
+HighFOC_LowVar,128,0,0,560,688
+total,171,252,690,687,1800

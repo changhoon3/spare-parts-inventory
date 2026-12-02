@@ -1,0 +1,8 @@
+# 파이썬·테스트 캐시
+__pycache__/
+*.pyc
+.pytest_cache/
+# 데이터 휴지통 (삭제한 업로드 파일)
+data/trash/
+# 이름 없는 임시 파일
+/.csv

@@ -1,0 +1,46 @@
+{
+  "created_at": "2026-09-30T09:15:15",
+  "source_files": [
+    "parts_master.csv"
+  ],
+  "n_train": 300,
+  "columns": {
+    "x": "unit_cost",
+    "y": "lead_time_days",
+    "label": "label"
+  },
+  "threshold": {
+    "method": "median",
+    "x": 1155.8200000000002,
+    "y": 39.0,
+    "rule": "value <= threshold -> Low/Short"
+  },
+  "labels": [
+    "Low cost / Short lead",
+    "Low cost / Long lead",
+    "High cost / Short lead",
+    "High cost / Long lead"
+  ],
+  "label_counts": {
+    "High cost / Short lead": 81,
+    "Low cost / Long lead": 78,
+    "Low cost / Short lead": 72,
+    "High cost / Long lead": 69
+  },
+  "scaler": {
+    "type": "standard",
+    "mean": [
+      2109.9223333333334,
+      41.11666666666667
+    ],
+    "std": [
+      2568.2020459447026,
+      14.081538347148802
+    ]
+  },
+  "knn_defaults": {
+    "k": 5,
+    "metric": "euclidean",
+    "weights": "uniform"
+  }
+}

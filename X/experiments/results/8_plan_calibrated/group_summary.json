@@ -1,0 +1,125 @@
+{
+ "meta": {
+  "groups": [
+   {
+    "key": "Q2",
+    "label": "가",
+    "code": "ga",
+    "display_name": "",
+    "model": "SQ",
+    "title": "그룹 가"
+   },
+   {
+    "key": "Q1",
+    "label": "나",
+    "code": "na",
+    "display_name": "",
+    "model": "sS",
+    "title": "그룹 나"
+   },
+   {
+    "key": "Q3",
+    "label": "다",
+    "code": "da",
+    "display_name": "",
+    "model": "BaseStock",
+    "title": "그룹 다"
+   },
+   {
+    "key": "Q4",
+    "label": "라",
+    "code": "ra",
+    "display_name": "",
+    "model": "PowerOfTwoEOQ",
+    "title": "그룹 라"
+   }
+  ],
+  "overrides": {},
+  "n_items": 1800,
+  "n_excluded": 0,
+  "order_cost_mode": "calibrated",
+  "lt_mode": "fixed",
+  "h": 0.2,
+  "calibrated_S_order": 478.23,
+  "q_min": 1,
+  "p2_max_weeks": 52,
+  "split_date": "2024-01-01",
+  "seed": 42,
+  "cost_basis": "holding/ordering/total_cost = 2024 test simulation, annualized",
+  "created_at": "2026-10-13T23:05:04"
+ },
+ "groups": [
+  {
+   "quadrant": "Q2",
+   "policy_group": "가",
+   "policy_group_code": "ga",
+   "policy_group_name": "그룹 가",
+   "model": "SQ",
+   "n_series": 263,
+   "mean_total_cost": 5475.1470893536125,
+   "sum_total_cost": 1439963.6845,
+   "mean_holding_cost": 3496.7659486692014,
+   "mean_ordering_cost": 1978.3811406844109,
+   "mean_fill_rate_train": 0.9275479693190903,
+   "mean_fill_rate_test": 0.9348919828229759,
+   "met_train_share": 1.0,
+   "met_test_share": 0.7718631178707225,
+   "unmet_train": 0,
+   "q_floor_hit": 0
+  },
+  {
+   "quadrant": "Q1",
+   "policy_group": "나",
+   "policy_group_code": "na",
+   "policy_group_name": "그룹 나",
+   "model": "sS",
+   "n_series": 170,
+   "mean_total_cost": 14269.359450226248,
+   "sum_total_cost": 2425791.106538462,
+   "mean_holding_cost": 11380.287626696832,
+   "mean_ordering_cost": 2889.071823529412,
+   "mean_fill_rate_train": 0.9622197563989995,
+   "mean_fill_rate_test": 0.9653073857803441,
+   "met_train_share": 0.9941176470588236,
+   "met_test_share": 0.7411764705882353,
+   "unmet_train": 1,
+   "q_floor_hit": 0
+  },
+  {
+   "quadrant": "Q3",
+   "policy_group": "다",
+   "policy_group_code": "da",
+   "policy_group_name": "그룹 다",
+   "model": "BaseStock",
+   "n_series": 679,
+   "mean_total_cost": 18018.955511782035,
+   "sum_total_cost": 12234870.7925,
+   "mean_holding_cost": 1542.9107547864505,
+   "mean_ordering_cost": 16476.044756995583,
+   "mean_fill_rate_train": 0.9186540006832468,
+   "mean_fill_rate_test": 0.8856773758466147,
+   "met_train_share": 1.0,
+   "met_test_share": 0.5920471281296024,
+   "unmet_train": 0,
+   "q_floor_hit": 0
+  },
+  {
+   "quadrant": "Q4",
+   "policy_group": "라",
+   "policy_group_code": "ra",
+   "policy_group_name": "그룹 라",
+   "model": "PowerOfTwoEOQ",
+   "n_series": 688,
+   "mean_total_cost": 12384.503466681577,
+   "sum_total_cost": 8520538.385076925,
+   "mean_holding_cost": 9062.612231216459,
+   "mean_ordering_cost": 3321.891235465116,
+   "mean_fill_rate_train": 0.97360816560002,
+   "mean_fill_rate_test": 0.9385218951077188,
+   "met_train_share": 1.0,
+   "met_test_share": 0.622093023255814,
+   "unmet_train": 0,
+   "q_floor_hit": 0
+  }
+ ]
+}

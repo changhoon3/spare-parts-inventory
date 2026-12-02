@@ -1,0 +1,3 @@
+﻿mapping,n_changed_type,n_model_differs,loss_median,loss_pct_median,loss_pct_median_model_differs,loss_pct_p90,loss_sum,share_train_model_cheaper,scope
+"base (S×1, h×1)",578,0,0.0,0.0,,0.0,0.0,0.0,전체
+"hypothesis (S×1, h×1)",578,578,154.39878846153852,1.6161158532281015,1.6161158532281015,344.37851943256356,157500.39665384617,0.4671280276816609,전체

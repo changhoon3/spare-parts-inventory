@@ -1,0 +1,66 @@
+{
+  "files": [
+    {
+      "id": "base_history_train",
+      "role": "train",
+      "kind": "history",
+      "filename": "train/base_history_train.csv",
+      "protected": true,
+      "added_at": "2026-10-14T00:10:50",
+      "rows": 187200,
+      "date_min": "2022-01-03",
+      "date_max": "2023-12-25",
+      "n_parts": 300,
+      "n_sites": 6,
+      "sha256": "665bc6d8168092f965775191953ed848566b3a7772803d06020eaa8cb70d25ab"
+    },
+    {
+      "id": "base_history_test",
+      "role": "test",
+      "kind": "history",
+      "filename": "test/base_history_test.csv",
+      "protected": true,
+      "added_at": "2026-10-14T00:10:51",
+      "rows": 93600,
+      "date_min": "2024-01-01",
+      "date_max": "2024-12-23",
+      "n_parts": 300,
+      "n_sites": 6,
+      "sha256": "4c81e4f08307697a279ecc85fdb7ab56de796de646f1572e67e875228e376fcd"
+    },
+    {
+      "id": "base_po_train",
+      "role": "train",
+      "kind": "po",
+      "filename": "train/base_po_train.csv",
+      "protected": true,
+      "added_at": "2026-10-14T00:10:52",
+      "rows": 19864,
+      "date_min": "2022-01-03",
+      "date_max": "2023-12-25",
+      "n_parts": 300,
+      "n_sites": 6,
+      "sha256": "104d3430e273251c580acb041a8a2782a2fc2d06bd530859c4648e8a40189df4"
+    },
+    {
+      "id": "base_po_test",
+      "role": "test",
+      "kind": "po",
+      "filename": "test/base_po_test.csv",
+      "protected": true,
+      "added_at": "2026-10-14T00:10:52",
+      "rows": 9802,
+      "date_min": "2024-01-01",
+      "date_max": "2024-12-23",
+      "n_parts": 300,
+      "n_sites": 6,
+      "sha256": "79114586d4f9cf4b7981d15d17d063409b60d0d3750ae088a3222e19fcec6702"
+    }
+  ],
+  "last_trained_version": "0ff214b6e2",
+  "active_test": "base_history_test",
+  "split_date": "2024-01-01",
+  "training_version": "0ff214b6e2",
+  "needs_retrain": false,
+  "updated_at": "2026-12-02T10:42:37"
+}

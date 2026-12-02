@@ -1,0 +1,2 @@
+# stockpyl 원본 사본: 원본과 바이트까지 같아야 함 (tests/test_models.py 해시 검사) → 줄바꿈 변환 금지
+inventory/models/vendor/** -text

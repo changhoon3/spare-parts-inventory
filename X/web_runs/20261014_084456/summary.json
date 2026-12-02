@@ -1,0 +1,189 @@
+{
+ "run_id": "20261014_084456",
+ "created_at": "2026-10-14T08:44:56",
+ "training_version": "0ff214b6e2",
+ "test_file": "base_history_test",
+ "test_period": [
+  "2024-01-01",
+  "2024-12-23"
+ ],
+ "n_weeks": 52,
+ "n_test_series": 1800,
+ "n_target": 1800,
+ "excluded": [],
+ "current_available": true,
+ "current_note": "",
+ "plan_meta": {
+  "method": "heuristic",
+  "order_cost_mode": "foc",
+  "lt_mode": "fixed",
+  "h": 0.2
+ },
+ "cost_basis": "시험기간 52주 동안의 합계",
+ "overall": {
+  "n": 1800,
+  "n_met": 1149,
+  "met_share": 0.6383333333333333,
+  "mean_fill_rate": 0.9177894045767984,
+  "total_cost": 11896621.611707695,
+  "n_compared": 1800,
+  "proposed_cost_compared": 11896621.611707695,
+  "current_cost": 12146543.676215384,
+  "current_met_share": 0.64,
+  "saving_pct": 2.0575570398439464
+ },
+ "by_group": [
+  {
+   "key": "Q2",
+   "model": "SQ",
+   "target_fill_mean": 0.9000000000000001,
+   "n": 263,
+   "n_met": 185,
+   "met_share": 0.7034220532319392,
+   "mean_fill_rate": 0.9185855393855967,
+   "total_cost": 647122.1600000001,
+   "n_compared": 263,
+   "proposed_cost_compared": 647122.1600000001,
+   "current_cost": 705136.1429615386,
+   "current_met_share": 0.688212927756654,
+   "saving_pct": 8.227344966020672
+  },
+  {
+   "key": "Q1",
+   "model": "sS",
+   "target_fill_mean": 0.9563529411764705,
+   "n": 170,
+   "n_met": 127,
+   "met_share": 0.7470588235294118,
+   "mean_fill_rate": 0.9668284818105592,
+   "total_cost": 2211672.4206153844,
+   "n_compared": 170,
+   "proposed_cost_compared": 2211672.4206153844,
+   "current_cost": 2339162.97873077,
+   "current_met_share": 0.7411764705882353,
+   "saving_pct": 5.450264016428726
+  },
+  {
+   "key": "Q3",
+   "model": "BaseStock",
+   "target_fill_mean": 0.9000000000000002,
+   "n": 679,
+   "n_met": 402,
+   "met_share": 0.5920471281296024,
+   "mean_fill_rate": 0.8856773758466147,
+   "total_cost": 1047636.4025,
+   "n_compared": 679,
+   "proposed_cost_compared": 1047636.4025,
+   "current_cost": 1171314.889076923,
+   "current_met_share": 0.5949926362297496,
+   "saving_pct": 10.558944288191388
+  },
+  {
+   "key": "Q4",
+   "model": "PowerOfTwoEOQ",
+   "target_fill_mean": 0.9651744186046511,
+   "n": 688,
+   "n_met": 435,
+   "met_share": 0.6322674418604651,
+   "mean_fill_rate": 0.9370598128956085,
+   "total_cost": 7990190.628592309,
+   "n_compared": 688,
+   "proposed_cost_compared": 7990190.628592309,
+   "current_cost": 7930929.665446155,
+   "current_met_share": 0.6409883720930233,
+   "saving_pct": -0.7472133236075056
+  }
+ ],
+ "by_class": [
+  {
+   "criticality_class": "A",
+   "target_fill": 0.99,
+   "n": 288,
+   "n_met": 199,
+   "met_share": 0.6909722222222222,
+   "mean_fill_rate": 0.9596222609635663,
+   "total_cost": 4981667.3002615385,
+   "n_compared": 288,
+   "proposed_cost_compared": 4981667.3002615385,
+   "current_cost": 5044674.694076924,
+   "current_met_share": 0.6805555555555556,
+   "saving_pct": 1.248988242777353
+  },
+  {
+   "criticality_class": "B",
+   "target_fill": 0.95,
+   "n": 570,
+   "n_met": 363,
+   "met_share": 0.6368421052631579,
+   "mean_fill_rate": 0.9345382140745028,
+   "total_cost": 5220195.7489461545,
+   "n_compared": 570,
+   "proposed_cost_compared": 5220195.7489461545,
+   "current_cost": 5225417.950100001,
+   "current_met_share": 0.6508771929824562,
+   "saving_pct": 0.0999384394457197
+  },
+  {
+   "criticality_class": "C",
+   "target_fill": 0.9,
+   "n": 942,
+   "n_met": 587,
+   "met_share": 0.6231422505307855,
+   "mean_fill_rate": 0.8948651115268189,
+   "total_cost": 1694758.5625,
+   "n_compared": 942,
+   "proposed_cost_compared": 1694758.5625,
+   "current_cost": 1876451.0320384616,
+   "current_met_share": 0.6210191082802548,
+   "saving_pct": 9.682771702338647
+  }
+ ],
+ "retention": 0.6788888888888889,
+ "n_changed": 578,
+ "crosstab": {
+  "rows": [
+   "Q2",
+   "Q1",
+   "Q3",
+   "Q4"
+  ],
+  "cols": [
+   "Q2",
+   "Q1",
+   "Q3",
+   "Q4",
+   "NoDemand"
+  ],
+  "values": [
+   [
+    96,
+    0,
+    167,
+    0,
+    0
+   ],
+   [
+    0,
+    43,
+    0,
+    127,
+    0
+   ],
+   [
+    156,
+    0,
+    523,
+    0,
+    0
+   ],
+   [
+    0,
+    128,
+    0,
+    560,
+    0
+   ]
+  ]
+ },
+ "elapsed_sec": 1.4
+}

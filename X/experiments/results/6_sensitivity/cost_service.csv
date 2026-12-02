@@ -1,0 +1,16 @@
+﻿target_fill,method,mean_fill_rate,total_cost,target_met_share,model_map,scope
+0.85,single,0.9125501375878096,11776985.037115386,0.7933333333333333,"{""HighFOC_HighVar"": ""sS"", ""HighFOC_LowVar"": ""sS"", ""LowFOC_HighVar"": ""sS"", ""LowFOC_LowVar"": ""sS""}",전체
+0.85,current,0.8669373540564623,16178038.513115386,0.6294444444444445,"{""HighFOC_HighVar"": ""sS"", ""HighFOC_LowVar"": ""sS"", ""LowFOC_HighVar"": ""sS"", ""LowFOC_LowVar"": ""sS""}",전체
+0.85,proposed,0.9195776744332471,11485601.688000001,0.8177777777777778,"{""HighFOC_HighVar"": ""sS"", ""HighFOC_LowVar"": ""sS"", ""LowFOC_HighVar"": ""sS"", ""LowFOC_LowVar"": ""sS""}",전체
+0.9,single,0.9270910825379405,12551627.082038462,0.725,"{""HighFOC_HighVar"": ""sS"", ""HighFOC_LowVar"": ""sS"", ""LowFOC_HighVar"": ""sS"", ""LowFOC_LowVar"": ""sS""}",전체
+0.9,current,0.8999516734080617,17121183.64819231,0.6272222222222222,"{""HighFOC_HighVar"": ""sS"", ""HighFOC_LowVar"": ""sS"", ""LowFOC_HighVar"": ""sS"", ""LowFOC_LowVar"": ""sS""}",전체
+0.9,proposed,0.9310282584079087,12189244.930653846,0.7361111111111112,"{""HighFOC_HighVar"": ""sS"", ""HighFOC_LowVar"": ""sS"", ""LowFOC_HighVar"": ""sS"", ""LowFOC_LowVar"": ""sS""}",전체
+0.95,single,0.9501615404042518,13979496.884807693,0.6633333333333333,"{""HighFOC_HighVar"": ""sS"", ""HighFOC_LowVar"": ""sS"", ""LowFOC_HighVar"": ""sS"", ""LowFOC_LowVar"": ""sS""}",전체
+0.95,current,0.9346353069878525,18520398.539076924,0.6366666666666667,"{""HighFOC_HighVar"": ""sS"", ""HighFOC_LowVar"": ""sS"", ""LowFOC_HighVar"": ""sS"", ""LowFOC_LowVar"": ""sS""}",전체
+0.95,proposed,0.9527870379356512,13704137.643461538,0.6777777777777778,"{""HighFOC_HighVar"": ""sS"", ""HighFOC_LowVar"": ""sS"", ""LowFOC_HighVar"": ""sS"", ""LowFOC_LowVar"": ""sS""}",전체
+0.97,single,0.9625868373015913,14944659.151615385,0.6572222222222223,"{""HighFOC_HighVar"": ""sS"", ""HighFOC_LowVar"": ""sS"", ""LowFOC_HighVar"": ""sS"", ""LowFOC_LowVar"": ""sS""}",전체
+0.97,current,0.9501252414085097,19376017.7005,0.6355555555555555,"{""HighFOC_HighVar"": ""sS"", ""HighFOC_LowVar"": ""sS"", ""LowFOC_HighVar"": ""sS"", ""LowFOC_LowVar"": ""sS""}",전체
+0.97,proposed,0.9644380666765525,14709196.236692308,0.6672222222222223,"{""HighFOC_HighVar"": ""sS"", ""HighFOC_LowVar"": ""sS"", ""LowFOC_HighVar"": ""sS"", ""LowFOC_LowVar"": ""sS""}",전체
+0.99,single,0.976241005778494,16461455.165153846,0.6888888888888889,"{""HighFOC_HighVar"": ""EOQ_ROP"", ""HighFOC_LowVar"": ""sS"", ""LowFOC_HighVar"": ""sS"", ""LowFOC_LowVar"": ""sS""}",전체
+0.99,current,0.9669480331733803,20695380.284076925,0.6638888888888889,"{""HighFOC_HighVar"": ""EOQ_ROP"", ""HighFOC_LowVar"": ""sS"", ""LowFOC_HighVar"": ""sS"", ""LowFOC_LowVar"": ""sS""}",전체
+0.99,proposed,0.9772455218162451,16300354.02023077,0.6905555555555556,"{""HighFOC_HighVar"": ""EOQ_ROP"", ""HighFOC_LowVar"": ""sS"", ""LowFOC_HighVar"": ""sS"", ""LowFOC_LowVar"": ""sS""}",전체

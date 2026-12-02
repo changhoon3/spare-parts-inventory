@@ -1,0 +1,222 @@
+[
+ {
+  "id": "SafetyBaseStock",
+  "name_ko": "안전재고 기준재고(Base Stock) 정책",
+  "plain_ko": "매주 쓴 만큼 다시 채우되, 품절비와 보관비의 비율로 정한 안전재고를 얹어 둬요",
+  "name_en": "Base stock with cost-ratio safety stock",
+  "summary": "매주 점검해 S = μT + z·σ√T까지 채워 주문한다. z = Φ⁻¹(p/(p+h)) (주문주기 1주).",
+  "formula_latex": "z = \\Phi^{-1}\\!\\left(\\frac{p}{p+h}\\right),\\quad SS = z\\,\\sigma\\sqrt{T},\\quad S = \\mu T + SS,\\quad \\text{order} = S - IP \\ \\text{every week}",
+  "inputs": [
+   {
+    "name": "mu",
+    "unit": "개/주",
+    "desc": "학습기간 주간 수요 평균"
+   },
+   {
+    "name": "sigma",
+    "unit": "개/주",
+    "desc": "학습기간 주간 수요 표준편차"
+   },
+   {
+    "name": "sigma_L",
+    "unit": "주",
+    "desc": "실측 리드타임 표준편차 (use_lt_variability일 때)"
+   },
+   {
+    "name": "L_prime",
+    "unit": "주",
+    "desc": "보호기간 T = 점검 1주 + 리드타임"
+   },
+   {
+    "name": "unit_cost",
+    "unit": "통화/개",
+    "desc": "단가 c"
+   },
+   {
+    "name": "h",
+    "unit": "1/년",
+    "desc": "연 보유비율"
+   },
+   {
+    "name": "order_cost",
+    "unit": "통화/건",
+    "desc": "발주 1건 비용 K"
+   },
+   {
+    "name": "shortage_per_week",
+    "unit": "통화/개·주",
+    "desc": "품절비 p (cost_model, 기대비용 계산용)"
+   }
+  ],
+  "knob": {
+   "name": "cr",
+   "range": [
+    0.0,
+    1.0
+   ],
+   "desc": "임계비율 p/(p+h) — 비용에서 계산, 튜닝 안 함"
+  },
+  "review_type": "periodic",
+  "order_qty_rule": "공식: μ (매주 지난주 수요만큼 보충)"
+ },
+ {
+  "id": "sS",
+  "name_ko": "(s,S) 정책",
+  "plain_ko": "재고가 재주문점 아래로 내려가면 목표 재고까지 채워서 주문해요",
+  "name_en": "(s,S) policy",
+  "summary": "재고포지션이 s 이하로 떨어지면 목표재고 S까지 채워 주문한다.",
+  "formula_latex": "s = \\mu L' + k\\,\\sigma\\sqrt{L'},\\quad S = s + Q_{EOQ},\\quad \\text{order} = S - IP \\ \\text{if}\\ IP \\le s",
+  "inputs": [
+   {
+    "name": "mu",
+    "unit": "개/주",
+    "desc": "학습기간 주간 수요 평균"
+   },
+   {
+    "name": "sigma",
+    "unit": "개/주",
+    "desc": "학습기간 주간 수요 표준편차"
+   },
+   {
+    "name": "sigma_L",
+    "unit": "주",
+    "desc": "실측 리드타임 표준편차 (stockpyl 방식)"
+   },
+   {
+    "name": "L_prime",
+    "unit": "주",
+    "desc": "리드타임 + 점검 1주"
+   },
+   {
+    "name": "unit_cost",
+    "unit": "통화/개",
+    "desc": "단가 c"
+   },
+   {
+    "name": "h",
+    "unit": "1/년",
+    "desc": "연 보유비율"
+   },
+   {
+    "name": "order_cost",
+    "unit": "통화/건",
+    "desc": "발주 1건 비용 S_o"
+   }
+  ],
+  "knob": {
+   "name": "k",
+   "range": [
+    0.0,
+    4.0
+   ],
+   "desc": "안전계수"
+  },
+  "review_type": "continuous",
+  "order_qty_rule": "공식: S − s + E[U], E[U] ≈ (σ² + μ²)/(2μ)"
+ },
+ {
+  "id": "BaseStock",
+  "name_ko": "기준재고(Base Stock) 정책",
+  "plain_ko": "매주 쓴 만큼 다시 채워서 목표 재고를 유지해요",
+  "name_en": "Base stock policy",
+  "summary": "매주 점검해 목표재고 S까지 채워 주문한다 (주문주기 1주).",
+  "formula_latex": "S = F^{-1}_{\\sum_{L'} D}(p),\\quad \\text{order} = S - IP \\ \\text{every week}",
+  "inputs": [
+   {
+    "name": "mu",
+    "unit": "개/주",
+    "desc": "학습기간 주간 수요 평균"
+   },
+   {
+    "name": "sigma",
+    "unit": "개/주",
+    "desc": "학습기간 주간 수요 표준편차 (정규근사일 때)"
+   },
+   {
+    "name": "L_prime",
+    "unit": "주",
+    "desc": "리드타임 + 점검 1주"
+   },
+   {
+    "name": "train_series",
+    "unit": "개/주",
+    "desc": "학습기간 주간 수요 (경험분포 분위수용, 선택)"
+   },
+   {
+    "name": "unit_cost",
+    "unit": "통화/개",
+    "desc": "단가 c"
+   },
+   {
+    "name": "h",
+    "unit": "1/년",
+    "desc": "연 보유비율"
+   },
+   {
+    "name": "order_cost",
+    "unit": "통화/건",
+    "desc": "발주 1건 비용 S_o"
+   }
+  ],
+  "knob": {
+   "name": "p",
+   "range": [
+    0.5,
+    0.999
+   ],
+   "desc": "L'주 누적수요 분위수"
+  },
+  "review_type": "periodic",
+  "order_qty_rule": "공식: μ (매주 지난주 수요만큼 보충)"
+ },
+ {
+  "id": "EOQ",
+  "name_ko": "EOQ 정책",
+  "plain_ko": "재고가 재주문점 아래로 내려가면 비용이 가장 적게 드는 양(EOQ)만큼 주문해요",
+  "name_en": "Economic order quantity with reorder point",
+  "summary": "재고포지션이 재주문점 s 이하로 떨어지면 EOQ 수량 Q(의 배수)를 주문한다. Q는 stockpyl.eoq로 계산.",
+  "formula_latex": "Q = \\max(\\mathrm{round}(\\sqrt{2K\\lambda/h}),\\,Q_{min}),\\quad s = \\mu L' + k\\,\\sigma\\sqrt{L'}",
+  "inputs": [
+   {
+    "name": "mu",
+    "unit": "개/주",
+    "desc": "학습기간 주간 수요 평균 (λ = 52μ)"
+   },
+   {
+    "name": "sigma",
+    "unit": "개/주",
+    "desc": "학습기간 주간 수요 표준편차"
+   },
+   {
+    "name": "L_prime",
+    "unit": "주",
+    "desc": "리드타임 + 점검 1주"
+   },
+   {
+    "name": "unit_cost",
+    "unit": "통화/개",
+    "desc": "단가 c"
+   },
+   {
+    "name": "h",
+    "unit": "1/년",
+    "desc": "연 보유비율"
+   },
+   {
+    "name": "order_cost",
+    "unit": "통화/건",
+    "desc": "발주 1건 비용 K = S_o"
+   }
+  ],
+  "knob": {
+   "name": "k",
+   "range": [
+    0.0,
+    4.0
+   ],
+   "desc": "안전계수"
+  },
+  "review_type": "continuous",
+  "order_qty_rule": "공식: Q"
+ }
+]

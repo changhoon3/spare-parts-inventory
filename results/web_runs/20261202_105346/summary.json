@@ -1,0 +1,405 @@
+{
+ "run_id": "20261202_105346",
+ "created_at": "2026-12-02T10:53:46",
+ "training_version": "0ff214b6e2",
+ "test_file": "base_history_test",
+ "test_period": [
+  "2024-01-01",
+  "2024-12-23"
+ ],
+ "n_weeks": 52,
+ "n_test_series": 1800,
+ "n_target": 1800,
+ "excluded": [],
+ "current_note": "",
+ "standard_model": "EOQ",
+ "plan_meta": {
+  "order_cost_mode": "foc",
+  "lt_mode": "fixed",
+  "h": 0.15,
+  "demand_margin": 0.1
+ },
+ "cost_basis": "시험기간 52주 동안의 합계",
+ "overall": {
+  "n": 1800,
+  "n_met": 1328,
+  "met_share": 0.7377777777777778,
+  "mean_fill_rate": 0.8912822384951409,
+  "mean_cycle_service_level": 0.9162713675213675,
+  "holding_cost": 4835482.916394231,
+  "ordering_cost": 658324.76,
+  "shortage_cost": 1410238.1697884616,
+  "total_cost": 6904045.846182693,
+  "n_compared": 1800,
+  "baseline_cost": 9540858.713846155,
+  "baseline_met_share": 0.17944444444444443,
+  "saving_pct": 27.63706021384419,
+  "baselines": {
+   "copy": {
+    "n": 1800,
+    "met_share": 0.17944444444444443,
+    "mean_fill_rate": 0.6297736908546391,
+    "holding_cost": 2116071.7414326924,
+    "ordering_cost": 1101659.67,
+    "shortage_cost": 6323127.302413462,
+    "total_cost": 9540858.713846155,
+    "proposed_cost": 6904045.846182693,
+    "saving_pct": 27.63706021384419
+   },
+   "standard": {
+    "n": 1800,
+    "met_share": 0.7061111111111111,
+    "mean_fill_rate": 0.8804379307624747,
+    "holding_cost": 4803320.834076922,
+    "ordering_cost": 698820.77,
+    "shortage_cost": 1452676.4653846156,
+    "total_cost": 6954818.0694615375,
+    "proposed_cost": 6904045.846182693,
+    "saving_pct": 0.7300294956928423
+   }
+  }
+ },
+ "by_group": [
+  {
+   "key": "Q2",
+   "model": "SafetyBaseStock",
+   "target_fill_mean": 0.7999999999999999,
+   "n": 263,
+   "n_met": 213,
+   "met_share": 0.8098859315589354,
+   "mean_fill_rate": 0.8895157310622266,
+   "mean_cycle_service_level": 0.9126937701082188,
+   "holding_cost": 405118.21551923075,
+   "ordering_cost": 0.0,
+   "shortage_cost": 105221.07161538464,
+   "total_cost": 510339.28713461536,
+   "n_compared": 263,
+   "baseline_cost": 628924.9902403848,
+   "baseline_met_share": 0.24334600760456274,
+   "saving_pct": 18.855301497948776,
+   "baselines": {
+    "copy": {
+     "n": 263,
+     "met_share": 0.24334600760456274,
+     "mean_fill_rate": 0.6441134254653593,
+     "holding_cost": 222036.97600961538,
+     "ordering_cost": 0.0,
+     "shortage_cost": 406888.01423076936,
+     "total_cost": 628924.9902403848,
+     "proposed_cost": 510339.28713461536,
+     "saving_pct": 18.855301497948776
+    },
+    "standard": {
+     "n": 263,
+     "met_share": 0.7870722433460076,
+     "mean_fill_rate": 0.8870500875224752,
+     "holding_cost": 412460.62592307694,
+     "ordering_cost": 0.0,
+     "shortage_cost": 117110.64484615385,
+     "total_cost": 529571.2707692308,
+     "proposed_cost": 510339.28713461536,
+     "saving_pct": 3.6316138537273632
+    }
+   }
+  },
+  {
+   "key": "Q1",
+   "model": "sS",
+   "target_fill_mean": 0.857941176470588,
+   "n": 170,
+   "n_met": 131,
+   "met_share": 0.7705882352941177,
+   "mean_fill_rate": 0.925713671141386,
+   "mean_cycle_service_level": 0.9377828054298641,
+   "holding_cost": 989059.8731538461,
+   "ordering_cost": 112981.29000000001,
+   "shortage_cost": 177499.8945480769,
+   "total_cost": 1279541.057701923,
+   "n_compared": 170,
+   "baseline_cost": 1625551.6760288463,
+   "baseline_met_share": 0.18823529411764706,
+   "saving_pct": 21.285734771115525,
+   "baselines": {
+    "copy": {
+     "n": 170,
+     "met_share": 0.18823529411764706,
+     "mean_fill_rate": 0.6766998258819951,
+     "holding_cost": 403413.8523461538,
+     "ordering_cost": 235695.49,
+     "shortage_cost": 986442.3336826921,
+     "total_cost": 1625551.6760288463,
+     "proposed_cost": 1279541.057701923,
+     "saving_pct": 21.285734771115525
+    },
+    "standard": {
+     "n": 170,
+     "met_share": 0.8058823529411765,
+     "mean_fill_rate": 0.9304277692513953,
+     "holding_cost": 1012630.8642403847,
+     "ordering_cost": 153477.3,
+     "shortage_cost": 166453.10218269232,
+     "total_cost": 1332561.2664230769,
+     "proposed_cost": 1279541.057701923,
+     "saving_pct": 3.978819590297204
+    }
+   }
+  },
+  {
+   "key": "Q3",
+   "model": "BaseStock",
+   "target_fill_mean": 0.7999999999999999,
+   "n": 679,
+   "n_met": 519,
+   "met_share": 0.7643593519882179,
+   "mean_fill_rate": 0.8822272035882451,
+   "mean_cycle_service_level": 0.9076696499376913,
+   "holding_cost": 748952.2966442308,
+   "ordering_cost": 0.0,
+   "shortage_cost": 204076.23311538468,
+   "total_cost": 953028.5297596154,
+   "n_compared": 679,
+   "baseline_cost": 1134177.227221154,
+   "baseline_met_share": 0.21944035346097202,
+   "saving_pct": 15.971815789792451,
+   "baselines": {
+    "copy": {
+     "n": 679,
+     "met_share": 0.21944035346097202,
+     "mean_fill_rate": 0.6238400417695772,
+     "holding_cost": 374403.9122596154,
+     "ordering_cost": 0.0,
+     "shortage_cost": 759773.3149615387,
+     "total_cost": 1134177.227221154,
+     "proposed_cost": 953028.5297596154,
+     "saving_pct": 15.971815789792451
+    },
+    "standard": {
+     "n": 679,
+     "met_share": 0.6804123711340206,
+     "mean_fill_rate": 0.8532541750955408,
+     "holding_cost": 685876.8128365384,
+     "ordering_cost": 0.0,
+     "shortage_cost": 245671.7478461539,
+     "total_cost": 931548.5606826923,
+     "proposed_cost": 953028.5297596154,
+     "saving_pct": -2.3058346052492786
+    }
+   }
+  },
+  {
+   "key": "Q4",
+   "model": "EOQ",
+   "target_fill_mean": 0.8689680232558138,
+   "n": 688,
+   "n_met": 465,
+   "met_share": 0.6758720930232558,
+   "mean_fill_rate": 0.89238633240034,
+   "mean_cycle_service_level": 0.9208128354203935,
+   "holding_cost": 2692352.531076923,
+   "ordering_cost": 545343.47,
+   "shortage_cost": 923440.9705096155,
+   "total_cost": 4161136.9715865385,
+   "n_compared": 688,
+   "baseline_cost": 6152204.820355769,
+   "baseline_met_share": 0.11337209302325581,
+   "saving_pct": 32.36348442401324,
+   "baselines": {
+    "copy": {
+     "n": 688,
+     "met_share": 0.11337209302325581,
+     "mean_fill_rate": 0.61855298528994,
+     "holding_cost": 1116217.0008173077,
+     "ordering_cost": 865964.1799999999,
+     "shortage_cost": 4170023.639538462,
+     "total_cost": 6152204.820355769,
+     "proposed_cost": 4161136.9715865385,
+     "saving_pct": 32.36348442401324
+    },
+    "standard": {
+     "n": 688,
+     "met_share": 0.6758720930232558,
+     "mean_fill_rate": 0.89238633240034,
+     "holding_cost": 2692352.531076923,
+     "ordering_cost": 545343.47,
+     "shortage_cost": 923440.9705096155,
+     "total_cost": 4161136.9715865385,
+     "proposed_cost": 4161136.9715865385,
+     "saving_pct": 0.0
+    }
+   }
+  }
+ ],
+ "by_class": [
+  {
+   "criticality_class": "A",
+   "target_fill": 0.9,
+   "n": 288,
+   "n_met": 191,
+   "met_share": 0.6631944444444444,
+   "mean_fill_rate": 0.9063853306199845,
+   "mean_cycle_service_level": 0.9464476495726496,
+   "holding_cost": 1615866.4007019228,
+   "ordering_cost": 244203.46000000002,
+   "shortage_cost": 539609.093221154,
+   "total_cost": 2399678.9539230773,
+   "n_compared": 288,
+   "baseline_cost": 3783607.464461539,
+   "baseline_met_share": 0.06944444444444445,
+   "saving_pct": 36.57695793068783,
+   "baselines": {
+    "copy": {
+     "n": 288,
+     "met_share": 0.06944444444444445,
+     "mean_fill_rate": 0.6103606195593729,
+     "holding_cost": 627367.5539711538,
+     "ordering_cost": 343644.99,
+     "shortage_cost": 2812594.920490385,
+     "total_cost": 3783607.464461539,
+     "proposed_cost": 2399678.9539230773,
+     "saving_pct": 36.57695793068783
+    },
+    "standard": {
+     "n": 288,
+     "met_share": 0.6701388888888888,
+     "mean_fill_rate": 0.9071893291468309,
+     "holding_cost": 1623048.3012403846,
+     "ordering_cost": 254107.40000000002,
+     "shortage_cost": 537610.0163365386,
+     "total_cost": 2414765.717576923,
+     "proposed_cost": 2399678.9539230773,
+     "saving_pct": 0.6247713202166965
+    }
+   }
+  },
+  {
+   "criticality_class": "B",
+   "target_fill": 0.85,
+   "n": 570,
+   "n_met": 405,
+   "met_share": 0.7105263157894737,
+   "mean_fill_rate": 0.8952528869594982,
+   "mean_cycle_service_level": 0.9129217273954114,
+   "holding_cost": 2065546.003528846,
+   "ordering_cost": 414121.3,
+   "shortage_cost": 561331.7718365383,
+   "total_cost": 3040999.0753653846,
+   "n_compared": 570,
+   "baseline_cost": 3994149.031923076,
+   "baseline_met_share": 0.15789473684210525,
+   "saving_pct": 23.86365528526048,
+   "baselines": {
+    "copy": {
+     "n": 570,
+     "met_share": 0.15789473684210525,
+     "mean_fill_rate": 0.6400343260461728,
+     "holding_cost": 892263.2991923077,
+     "ordering_cost": 758014.6799999999,
+     "shortage_cost": 2343871.052730769,
+     "total_cost": 3994149.031923076,
+     "proposed_cost": 3040999.0753653846,
+     "saving_pct": 23.86365528526048
+    },
+    "standard": {
+     "n": 570,
+     "met_share": 0.7175438596491228,
+     "mean_fill_rate": 0.8962526152103225,
+     "holding_cost": 2081935.094076923,
+     "ordering_cost": 444713.37,
+     "shortage_cost": 552284.0563557692,
+     "total_cost": 3078932.520432692,
+     "proposed_cost": 3040999.0753653846,
+     "saving_pct": 1.232032362371376
+    }
+   }
+  },
+  {
+   "criticality_class": "C",
+   "target_fill": 0.8,
+   "n": 942,
+   "n_met": 732,
+   "met_share": 0.7770700636942676,
+   "mean_fill_rate": 0.8842621109403228,
+   "mean_cycle_service_level": 0.9090723501551528,
+   "holding_cost": 1154070.5121634614,
+   "ordering_cost": 0.0,
+   "shortage_cost": 309297.3047307693,
+   "total_cost": 1463367.816894231,
+   "n_compared": 942,
+   "baseline_cost": 1763102.2174615387,
+   "baseline_met_share": 0.22611464968152867,
+   "saving_pct": 17.00039836594706,
+   "baselines": {
+    "copy": {
+     "n": 942,
+     "met_share": 0.22611464968152867,
+     "mean_fill_rate": 0.6295002327589517,
+     "holding_cost": 596440.8882692307,
+     "ordering_cost": 0.0,
+     "shortage_cost": 1166661.329192308,
+     "total_cost": 1763102.2174615387,
+     "proposed_cost": 1463367.816894231,
+     "saving_pct": 17.00039836594706
+    },
+    "standard": {
+     "n": 942,
+     "met_share": 0.7101910828025477,
+     "mean_fill_rate": 0.8626897642338462,
+     "holding_cost": 1098337.4387596154,
+     "ordering_cost": 0.0,
+     "shortage_cost": 362782.39269230777,
+     "total_cost": 1461119.8314519231,
+     "proposed_cost": 1463367.816894231,
+     "saving_pct": -0.15385359872050616
+    }
+   }
+  }
+ ],
+ "retention": 0.6788888888888889,
+ "n_changed": 578,
+ "crosstab": {
+  "rows": [
+   "Q2",
+   "Q1",
+   "Q3",
+   "Q4"
+  ],
+  "cols": [
+   "Q2",
+   "Q1",
+   "Q3",
+   "Q4",
+   "NoDemand"
+  ],
+  "values": [
+   [
+    96,
+    0,
+    167,
+    0,
+    0
+   ],
+   [
+    0,
+    43,
+    0,
+    127,
+    0
+   ],
+   [
+    156,
+    0,
+    523,
+    0,
+    0
+   ],
+   [
+    0,
+    128,
+    0,
+    560,
+    0
+   ]
+  ]
+ },
+ "elapsed_sec": 12.76
+}

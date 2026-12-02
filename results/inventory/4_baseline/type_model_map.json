@@ -1,0 +1,128 @@
+{
+  "created_at": "2026-12-02T10:42:36",
+  "lt_mode": "fixed",
+  "S_order": 358.67,
+  "h": 0.15,
+  "knob_tol": {
+    "k": 0.005,
+    "p": 0.0005
+  },
+  "k_range": [
+    0.0,
+    4.0
+  ],
+  "p_range": [
+    0.5,
+    0.999
+  ],
+  "train_weeks": 104,
+  "seed": 42,
+  "selection_rule": "후보 4종이 모두 목표를 만족한 시리즈에서 평균 총비용 최소",
+  "elapsed_sec": 16.9,
+  "types": {
+    "HighFOC_HighVar": {
+      "model": "sS",
+      "hypothesis": "sS",
+      "matches_hypothesis": true,
+      "n_series": 170,
+      "n_common": 170,
+      "mean_cost_common": {
+        "BaseStock": 36893.78,
+        "EOQ_ROP": 15404.15,
+        "RS_Newsvendor": 17060.45,
+        "sS": 14920.83
+      },
+      "win_share": {
+        "BaseStock": 0.0,
+        "EOQ_ROP": 0.3118,
+        "RS_Newsvendor": 0.1176,
+        "sS": 0.5706
+      },
+      "met_share": {
+        "BaseStock": 1.0,
+        "EOQ_ROP": 1.0,
+        "RS_Newsvendor": 1.0,
+        "sS": 1.0
+      },
+      "model_by_own_met_mean": "sS"
+    },
+    "HighFOC_LowVar": {
+      "model": "sS",
+      "hypothesis": "EOQ_ROP",
+      "matches_hypothesis": false,
+      "n_series": 688,
+      "n_common": 688,
+      "mean_cost_common": {
+        "BaseStock": 29805.49,
+        "EOQ_ROP": 12236.04,
+        "RS_Newsvendor": 13198.96,
+        "sS": 11868.99
+      },
+      "win_share": {
+        "BaseStock": 0.0,
+        "EOQ_ROP": 0.2994,
+        "RS_Newsvendor": 0.1846,
+        "sS": 0.516
+      },
+      "met_share": {
+        "BaseStock": 1.0,
+        "EOQ_ROP": 1.0,
+        "RS_Newsvendor": 1.0,
+        "sS": 1.0
+      },
+      "model_by_own_met_mean": "sS"
+    },
+    "LowFOC_HighVar": {
+      "model": "sS",
+      "hypothesis": "BaseStock",
+      "matches_hypothesis": false,
+      "n_series": 263,
+      "n_common": 263,
+      "mean_cost_common": {
+        "BaseStock": 29609.87,
+        "EOQ_ROP": 7346.62,
+        "RS_Newsvendor": 7549.63,
+        "sS": 7306.72
+      },
+      "win_share": {
+        "BaseStock": 0.0,
+        "EOQ_ROP": 0.308,
+        "RS_Newsvendor": 0.3308,
+        "sS": 0.3612
+      },
+      "met_share": {
+        "BaseStock": 1.0,
+        "EOQ_ROP": 1.0,
+        "RS_Newsvendor": 1.0,
+        "sS": 1.0
+      },
+      "model_by_own_met_mean": "sS"
+    },
+    "LowFOC_LowVar": {
+      "model": "sS",
+      "hypothesis": "RS_Newsvendor",
+      "matches_hypothesis": false,
+      "n_series": 679,
+      "n_common": 679,
+      "mean_cost_common": {
+        "BaseStock": 26608.32,
+        "EOQ_ROP": 5955.05,
+        "RS_Newsvendor": 6051.8,
+        "sS": 5947.02
+      },
+      "win_share": {
+        "BaseStock": 0.0,
+        "EOQ_ROP": 0.3623,
+        "RS_Newsvendor": 0.3343,
+        "sS": 0.3034
+      },
+      "met_share": {
+        "BaseStock": 1.0,
+        "EOQ_ROP": 1.0,
+        "RS_Newsvendor": 1.0,
+        "sS": 1.0
+      },
+      "model_by_own_met_mean": "sS"
+    }
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "수리부속 재고관리 파이프라인",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1068,
+      500
+    ]
+  },
+  "stages": [
+    {
+      "label": "입력 데이터"
+    },
+    {
+      "label": "분류 · 추정"
+    },
+    {
+      "label": "학습 104주"
+    },
+    {
+      "label": "시험 52주"
+    },
+    {
+      "label": "결과"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "parts",
+      "type": "external",
+      "label": "부품 300개",
+      "sublabel": "단가 · 등급 · FOC",
+      "stage": 0,
+      "row": 0,
+      "tag": "FOC·등급",
+      "yOffset": -7
+    },
+    {
+      "id": "history",
+      "type": "database",
+      "label": "주별 수요",
+      "sublabel": "1,800 시리즈 × 156주",
+      "stage": 0,
+      "row": 1,
+      "tag": "2022~2024"
+    },
+    {
+      "id": "po",
+      "type": "database",
+      "label": "발주 기록",
+      "sublabel": "purchase_orders 29,666건",
+      "stage": 0,
+      "row": 2,
+      "tag": "리드타임"
+    },
+    {
+      "id": "classify",
+      "type": "backend",
+      "label": "1 분류",
+      "sublabel": "FOC × CV² → 가·나·다·라",
+      "stage": 1,
+      "row": 0,
+      "tag": "classify"
+    },
+    {
+      "id": "params",
+      "type": "backend",
+      "label": "2 파라미터",
+      "sublabel": "μ · σ · L · S=478",
+      "stage": 1,
+      "row": 2,
+      "tag": "params"
+    },
+    {
+      "id": "knn",
+      "type": "backend",
+      "label": "7 신규 부품 예측",
+      "sublabel": "KNN 정확도 74%",
+      "stage": 2,
+      "row": 0,
+      "tag": "knn-type",
+      "yOffset": -7
+    },
+    {
+      "id": "tune",
+      "type": "backend",
+      "label": "손잡이 튜닝",
+      "sublabel": "목표 충족률 최소값",
+      "stage": 2,
+      "row": 1,
+      "tag": "이분탐색"
+    },
+    {
+      "id": "select",
+      "type": "backend",
+      "label": "4~6 모델 비교",
+      "sublabel": "선정 · 민감도",
+      "stage": 2,
+      "row": 2,
+      "tag": "실험",
+      "yOffset": 7
+    },
+    {
+      "id": "test",
+      "type": "backend",
+      "label": "2024 시뮬레이션",
+      "sublabel": "재튜닝 없음",
+      "stage": 3,
+      "row": 1,
+      "tag": "evaluate"
+    },
+    {
+      "id": "plan",
+      "type": "database",
+      "label": "plan.csv",
+      "sublabel": "주문주기 · 주문량 · s · S",
+      "stage": 4,
+      "row": 0,
+      "tag": "8 plan"
+    },
+    {
+      "id": "summary",
+      "type": "frontend",
+      "label": "그룹 요약",
+      "sublabel": "비용 · 충족률 · 그림",
+      "stage": 4,
+      "row": 2,
+      "tag": "summary"
+    }
+  ],
+  "flows": [
+    {
+      "id": "foc",
+      "from": "parts",
+      "to": "classify",
+      "label": "FOC",
+      "variant": "emphasis"
+    },
+    {
+      "id": "cv2",
+      "from": "history",
+      "to": "classify",
+      "label": "학습 CV²",
+      "variant": "emphasis"
+    },
+    {
+      "id": "lt",
+      "from": "po",
+      "to": "params",
+      "label": "실측 LT",
+      "variant": "default"
+    },
+    {
+      "id": "mu",
+      "from": "history",
+      "to": "params",
+      "label": "μ · σ",
+      "fromSide": "right",
+      "toSide": "top",
+      "via": [
+        [
+          315,
+          271
+        ]
+      ]
+    },
+    {
+      "id": "group",
+      "from": "classify",
+      "to": "tune",
+      "label": "그룹 → 모델",
+      "variant": "emphasis"
+    },
+    {
+      "id": "inputs",
+      "from": "params",
+      "to": "tune",
+      "label": "정책 입력",
+      "variant": "emphasis"
+    },
+    {
+      "id": "newpart",
+      "from": "classify",
+      "to": "knn",
+      "label": "라벨"
+    },
+    {
+      "id": "experiment",
+      "from": "params",
+      "to": "select",
+      "label": "후보 4종",
+      "variant": "dashed",
+      "labelDy": 14
+    },
+    {
+      "id": "fixed",
+      "from": "tune",
+      "to": "test",
+      "label": "고정 정책",
+      "variant": "emphasis"
+    },
+    {
+      "id": "out",
+      "from": "test",
+      "to": "plan",
+      "label": "시리즈별 계획",
+      "variant": "emphasis"
+    },
+    {
+      "id": "agg",
+      "from": "test",
+      "to": "summary",
+      "label": "그룹 집계"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "데이터 분할 (시간 기준)",
+      "items": [
+        "부품표 parts_master_ordering_cost.csv (300개, 양쪽 모두 사용)",
+        "학습 2022-01 ~ 2023-12: 104주, 187,200행",
+        "시험 2024년: 52주, 93,600행 (2 : 1, 재튜닝 없음)"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "핵심 결과 (2024, FOC 발주비용)",
+      "items": [
+        "그룹별 모델 합계 1,190만 / 시험 목표 달성 64%",
+        "전부 sS 1,084만 (−8.9%) — 차이는 라 그룹 P2",
+        "stockpyl 최적식 효과 1~4%, 비용 가정 영향은 2배"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "한계",
+      "items": [
+        "시험 목표 달성 59~75%: 학습 최소값 과적합",
+        "FOC 0 = C등급 전부 → X축이 등급과 같음",
+        "비용은 시뮬레이션 상대 지표"
+      ]
+    }
+  ]
+}

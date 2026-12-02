@@ -1,0 +1,68 @@
+// 화면 문구는 전부 이 파일에서 고친다. 그룹 이름·색·설명은 여기 쓰지 않는다 (config.INV_GROUPS → API).
+// {이름} = 화면이 채우는 값.
+window.CONTENT = {
+  title: "수리부속 재고관리",
+  nav: [["data", "① 데이터"], ["test", "② 시험 처리"]],
+
+  data: {
+    heading: "① 데이터 관리",
+    trainTitle: "학습 파일", testTitle: "시험 파일",
+    cols: ["", "파일", "종류", "기간", "행 수", "부품·기지", "추가일", ""],
+    kinds: { history: "주별 사용량", po: "발주 기록" },
+    upload: "파일 올리기", template: "양식 내려받기", del: "삭제",
+    confirmDelete: "'{id}'을(를) 지울까요?\n휴지통 폴더로 옮겨지고 복구할 수 있어요.",
+    protectedTip: "기본 파일이라 지울 수 없어요",
+    retrainBanner: "학습 데이터가 바뀌었어요", retrainButton: "다시 학습하기",
+    retraining: "다시 학습하는 중이에요 — 끝날 때까지 파일을 바꿀 수 없어요.",
+    retrainDone: "다시 학습을 마쳤어요. 화면을 새로 고쳤어요.",
+    stages: { start: "준비", archive: "이전 결과 보관", "classify-demand": "부품 나누기", "build-params": "수요 통계 계산",
+              "plan-inventory": "주문 계획 세우기", "select-models": "모델 비교", "evaluate-inventory": "시험 비교",
+              sensitivity: "민감도 분석", done: "완료" },
+    reportTitle: "점검표", reportOk: "추가했어요: {file} → {rows}행 저장", reportFail: "추가하지 못했어요",
+    reportDropped: "빠진 행", reportWarn: "확인할 점",
+    testActiveNote: "시험 파일은 하나를 골라 써요. 바꾸면 ②가 새 파일 기준으로 바뀌어요 (다시 학습은 필요 없어요).",
+  },
+
+  staleBanner: "학습 데이터가 바뀌어서 아래는 이전 학습 기준 결과예요.",
+
+  axes: {   // ② 산점도 축 이름
+    xAxis: "한 번 주문할 때 드는 고정비용", yAxis: "수요가 얼마나 들쭉날쭉한지(CV²)",
+    xLow: "← 거의 없음", xHigh: "큼 →", yLow: "꾸준함", yHigh: "들쭉날쭉",
+  },
+
+  test: {
+    heading: "② 시험 데이터는 이렇게 처리돼요",
+    steps: ["1. 데이터 확인", "2. 나누기", "3. 모델 적용", "4. 계산·검증"],
+    check: "{file} — {start} ~ {end}, {weeks}주, {rows}행. 부품·기지 {series}개 중 {target}개를 계산해요.",
+    checkNone: "빠지는 부품·기지가 없어요.",
+    excludedTitle: "계산에서 빠지는 것",
+    splitLine: "{n}개 중 {changed}개({share})가 학습 때와 다른 그룹으로 나뉘었어요. 그래도 주문 방법은 학습 그룹 기준이에요.",
+    changedOnly: "바뀐 것만 보기",
+    legendTrain: "학습 위치(회색)", legendTest: "시험 위치(그룹 색)", legendChanged: "굵은 테두리 = 그룹이 바뀜",
+    crossTitle: "학습 그룹(줄) × 시험 그룹(칸)", noDemand: "시험기간 수요 없음",
+    modelLine: "모델은 학습 때 정한 그룹 기준으로 적용해요. 시험 데이터를 보고 고르면 답을 미리 보는 셈이니까요.",
+    run: "검증 실행", running: "계산 중이에요…",
+    cards: ["목표 달성 비율", "총비용 (시험기간)", "작년 그대로 대비 절감률", "그룹 유지율"],
+    resultLine: "{n}개 중 {met}개({share})가 목표를 달성했어요. 작년 수요를 그대로 쓸 때보다 비용이 {saving} {dir}.",
+    less: "줄었어요", more: "늘었어요",
+    compareTitle: "방식별 비교 (같은 시험 수요, 같은 리드타임·주문비)",
+    compareNote: "작년 그대로 = 작년 같은 주의 사용량을 올해 수요 예측으로 그대로 복사해, 안전재고 없이 앞으로 리드타임+1주 동안 쓸 만큼만 채워 주문하는 방식이에요. 표준 모델 통일 = 교과서 표준 모델인 EOQ를 모든 부품에 같은 조건(수요 여유·안전재고 맞추는 규칙)으로 쓴 경우예요. 비용 = 보관비 + 주문비 + 품절비.",
+    compareCols: ["방식", "목표 달성 비율", "평균 충족률", "보관비", "주문비", "품절비", "총비용", "제안 방식이 아끼는 비용"],
+    methods: { proposed: "제안 방식 (그룹별 모델)", copy: "작년 그대로 (복사)", standard: "표준 모델 통일 (전부 EOQ)" },
+    chartTitle: "그룹별 비용(막대)과 평균 충족률(검은 선)·평균 목표(빨간 선)", proposed: "제안 방식 비용", copy: "작년 그대로 비용", standard: "전부 EOQ 비용",
+    fill: "평균 충족률", target: "평균 목표",
+    tableTitle: "부품·기지별 개선 효과 (비용 감소율 큰 순)",
+    tableHeads: { copy: "① 나의 방식 vs 작년 그대로", standard: "② 나의 방식 vs 표준 모델 통일 (전부 EOQ)" },
+    tableSummary: "{base}보다 총비용은 {cost} {costDir}, 평균 충족률은 {fill} {fillDir}. (부품·기지 {n}개 합계·평균)",
+    lower: "낮고", higher: "높고", fillUp: "높아요", fillDown: "낮아요",
+    cols: ["부품", "기지", "그룹", "충족률 향상", "수요를 다 못 채운 주 ({base} → 나의 방식)", "총비용 · {base}", "총비용 · 나의 방식",
+           "비용 감소율"],
+    baseShort: { copy: "작년 그대로", standard: "전부 EOQ" },
+    baseLong: { copy: "작년 수요를 그대로 쓴 경우", standard: "표준 모델(EOQ)로 통일한 경우" },
+    allGroups: "모든 그룹", download: "결과 CSV 내려받기", recent: "최근 검증 기록",
+    recentLine: "{time} · {file} · 달성 {share} · 총비용 {cost}", more_rows: "처음 {n}줄만 보여요. 전체는 CSV로 받아 보세요.",
+    staleDisabled: "학습 데이터가 바뀌어 검증할 수 없어요. 먼저 다시 학습해 주세요.",
+  },
+
+  common: { loading: "불러오는 중…", error: "문제가 생겼어요: ", unit: "개", won: "원", weeks: "주", none: "—" },
+};

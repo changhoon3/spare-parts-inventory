@@ -1,0 +1,16 @@
+{
+  "training_version": "0ff214b6e2",
+  "train_files": [
+    "base_history_train",
+    "base_po_train"
+  ],
+  "train_period": [
+    "2022-01-03",
+    "2023-12-31"
+  ],
+  "test_file": "base_history_test",
+  "test_period": [
+    "2024-01-01",
+    "2024-12-23"
+  ]
+}

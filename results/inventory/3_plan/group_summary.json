@@ -1,0 +1,168 @@
+{
+ "meta": {
+  "groups": [
+   {
+    "key": "Q2",
+    "label": "가",
+    "code": "ga",
+    "display_name": "",
+    "model": "SafetyBaseStock",
+    "color": "#E69F00",
+    "description": "수요가 들쭉날쭉하지만, 한 번 주문할 때 드는 고정비용은 거의 없는 부품",
+    "title": "그룹 가"
+   },
+   {
+    "key": "Q1",
+    "label": "나",
+    "code": "na",
+    "display_name": "",
+    "model": "sS",
+    "color": "#CC79A7",
+    "description": "수요가 들쭉날쭉하고, 한 번 주문할 때 드는 고정비용도 큰 부품",
+    "title": "그룹 나"
+   },
+   {
+    "key": "Q3",
+    "label": "다",
+    "code": "da",
+    "display_name": "",
+    "model": "BaseStock",
+    "color": "#009E73",
+    "description": "수요가 꾸준하고, 주문 고정비용도 거의 없는 부품",
+    "title": "그룹 다"
+   },
+   {
+    "key": "Q4",
+    "label": "라",
+    "code": "ra",
+    "display_name": "",
+    "model": "EOQ",
+    "color": "#56B4E9",
+    "description": "수요는 꾸준하지만, 한 번 주문할 때 드는 고정비용이 큰 부품",
+    "title": "그룹 라"
+   }
+  ],
+  "overrides": {},
+  "n_items": 1800,
+  "n_excluded": 0,
+  "order_cost_mode": "foc",
+  "lt_mode": "fixed",
+  "demand_margin": 0.1,
+  "h": 0.15,
+  "calibrated_S_order": 358.67,
+  "q_min": 1,
+  "training": {
+   "training_version": "0ff214b6e2",
+   "train_files": [
+    "base_history_train",
+    "base_po_train"
+   ],
+   "train_period": [
+    "2022-01-03",
+    "2023-12-31"
+   ],
+   "test_file": "base_history_test",
+   "test_period": [
+    "2024-01-01",
+    "2024-12-23"
+   ]
+  },
+  "seed": 42,
+  "cost_basis": "holding/ordering/total_cost = 2024 test simulation, annualized",
+  "created_at": "2026-12-02T10:41:49"
+ },
+ "groups": [
+  {
+   "quadrant": "Q2",
+   "policy_group": "가",
+   "policy_group_code": "ga",
+   "policy_group_name": "그룹 가",
+   "model": "SafetyBaseStock",
+   "n_series": 263,
+   "mean_total_cost": 1940.453563249488,
+   "sum_total_cost": 510339.28713461536,
+   "mean_holding_cost": 1540.3734430389002,
+   "mean_ordering_cost": 0.0,
+   "mean_shortage_cost": 400.080120210588,
+   "sum_holding_cost": 405118.21551923075,
+   "sum_ordering_cost": 0.0,
+   "sum_shortage_cost": 105221.07161538464,
+   "mean_cycle_service_level": 0.9126937701082188,
+   "mean_fill_rate_train": 0.8626354067516304,
+   "mean_fill_rate_test": 0.8895157310622266,
+   "met_train_share": 0.5399239543726235,
+   "met_test_share": 0.8098859315589354,
+   "unmet_train": 121,
+   "q_floor_hit": 263
+  },
+  {
+   "quadrant": "Q1",
+   "policy_group": "나",
+   "policy_group_code": "na",
+   "policy_group_name": "그룹 나",
+   "model": "sS",
+   "n_series": 170,
+   "mean_total_cost": 7526.712104128958,
+   "sum_total_cost": 1279541.057701923,
+   "mean_holding_cost": 5817.999253846154,
+   "mean_ordering_cost": 664.5958235294119,
+   "mean_shortage_cost": 1044.1170267533935,
+   "sum_holding_cost": 989059.8731538461,
+   "sum_ordering_cost": 112981.29000000001,
+   "sum_shortage_cost": 177499.8945480769,
+   "mean_cycle_service_level": 0.9377828054298641,
+   "mean_fill_rate_train": 0.912176327173748,
+   "mean_fill_rate_test": 0.925713671141386,
+   "met_train_share": 1.0,
+   "met_test_share": 0.7705882352941177,
+   "unmet_train": 0,
+   "q_floor_hit": 0
+  },
+  {
+   "quadrant": "Q3",
+   "policy_group": "다",
+   "policy_group_code": "da",
+   "policy_group_name": "그룹 다",
+   "model": "BaseStock",
+   "n_series": 679,
+   "mean_total_cost": 1403.576627039198,
+   "sum_total_cost": 953028.5297596154,
+   "mean_holding_cost": 1103.0225281947435,
+   "mean_ordering_cost": 0.0,
+   "mean_shortage_cost": 300.5540988444546,
+   "sum_holding_cost": 748952.2966442308,
+   "sum_ordering_cost": 0.0,
+   "sum_shortage_cost": 204076.23311538468,
+   "mean_cycle_service_level": 0.9076696499376913,
+   "mean_fill_rate_train": 0.912642100324148,
+   "mean_fill_rate_test": 0.8822272035882451,
+   "met_train_share": 1.0,
+   "met_test_share": 0.7643593519882179,
+   "unmet_train": 0,
+   "q_floor_hit": 679
+  },
+  {
+   "quadrant": "Q4",
+   "policy_group": "라",
+   "policy_group_code": "ra",
+   "policy_group_name": "그룹 라",
+   "model": "EOQ",
+   "n_series": 688,
+   "mean_total_cost": 6048.16420288741,
+   "sum_total_cost": 4161136.9715865385,
+   "mean_holding_cost": 3913.3030974955277,
+   "mean_ordering_cost": 792.6503924418604,
+   "mean_shortage_cost": 1342.2107129500225,
+   "sum_holding_cost": 2692352.531076923,
+   "sum_ordering_cost": 545343.47,
+   "sum_shortage_cost": 923440.9705096155,
+   "mean_cycle_service_level": 0.9208128354203935,
+   "mean_fill_rate_train": 0.9251273121234409,
+   "mean_fill_rate_test": 0.89238633240034,
+   "met_train_share": 1.0,
+   "met_test_share": 0.6758720930232558,
+   "unmet_train": 0,
+   "q_floor_hit": 0
+  }
+ ]
+}

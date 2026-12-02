@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "4사분면 라벨 + KNN 예측 파이프라인",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1068,
+      500
+    ]
+  },
+  "stages": [
+    {
+      "label": "입력"
+    },
+    {
+      "label": "라벨 · 분리"
+    },
+    {
+      "label": "고정 데이터"
+    },
+    {
+      "label": "KNN"
+    },
+    {
+      "label": "결과"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "csv",
+      "type": "external",
+      "label": "parts_master.csv",
+      "sublabel": "300행 원본",
+      "stage": 0,
+      "row": 0,
+      "tag": "input",
+      "yOffset": 7
+    },
+    {
+      "id": "classifier",
+      "type": "backend",
+      "label": "classifier.py",
+      "sublabel": "median 4사분면",
+      "stage": 1,
+      "row": 0,
+      "tag": "train"
+    },
+    {
+      "id": "splitter",
+      "type": "backend",
+      "label": "splitter.py",
+      "sublabel": "stratified 8:2",
+      "stage": 1,
+      "row": 1,
+      "tag": "split"
+    },
+    {
+      "id": "modeldir",
+      "type": "database",
+      "label": "model/",
+      "sublabel": "meta.json · train_data",
+      "stage": 2,
+      "row": 0,
+      "tag": "fixed"
+    },
+    {
+      "id": "datadir",
+      "type": "database",
+      "label": "data/",
+      "sublabel": "*_train · *_test.csv",
+      "stage": 2,
+      "row": 1,
+      "tag": "split"
+    },
+    {
+      "id": "newtest",
+      "type": "external",
+      "label": "새 test CSV",
+      "sublabel": "사용자 데이터",
+      "stage": 2,
+      "row": 2,
+      "tag": "--test"
+    },
+    {
+      "id": "knn",
+      "type": "backend",
+      "label": "knn.py",
+      "sublabel": "KNNModel.predict",
+      "stage": 3,
+      "row": 1,
+      "tag": "predict",
+      "yOffset": 7
+    },
+    {
+      "id": "evaluation",
+      "type": "backend",
+      "label": "evaluation.py",
+      "sublabel": "정확도 · k 곡선",
+      "stage": 3,
+      "row": 2,
+      "tag": "evaluate",
+      "yOffset": 7
+    },
+    {
+      "id": "results",
+      "type": "database",
+      "label": "results/",
+      "sublabel": "predictions.csv",
+      "stage": 4,
+      "row": 0,
+      "tag": "CSV"
+    },
+    {
+      "id": "plotter",
+      "type": "frontend",
+      "label": "plotter.py",
+      "sublabel": "★ · 결정 경계 · k 곡선",
+      "stage": 4,
+      "row": 2,
+      "tag": "PNG",
+      "yOffset": 7
+    }
+  ],
+  "flows": [
+    {
+      "id": "label-csv",
+      "from": "csv",
+      "to": "classifier",
+      "label": "x, y 컬럼",
+      "variant": "emphasis"
+    },
+    {
+      "id": "freeze",
+      "from": "classifier",
+      "to": "modeldir",
+      "label": "기준값 + 스케일러",
+      "variant": "emphasis"
+    },
+    {
+      "id": "split-csv",
+      "from": "csv",
+      "to": "splitter",
+      "label": "split 모드",
+      "variant": "dashed"
+    },
+    {
+      "id": "write-split",
+      "from": "splitter",
+      "to": "datadir",
+      "label": "train / test",
+      "variant": "dashed"
+    },
+    {
+      "id": "load-model",
+      "from": "modeldir",
+      "to": "knn",
+      "label": "고정값 로드",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "top",
+      "via": [
+        [
+          745,
+          157
+        ]
+      ]
+    },
+    {
+      "id": "test-input",
+      "from": "datadir",
+      "to": "knn",
+      "label": "test CSV"
+    },
+    {
+      "id": "user-input",
+      "from": "newtest",
+      "to": "knn",
+      "label": "새 행"
+    },
+    {
+      "id": "write-pred",
+      "from": "knn",
+      "to": "results",
+      "label": "predicted_label",
+      "variant": "emphasis"
+    },
+    {
+      "id": "score",
+      "from": "knn",
+      "to": "evaluation",
+      "label": "k별 예측",
+      "labelAt": [
+        745,
+        330
+      ]
+    },
+    {
+      "id": "draw-pred",
+      "from": "knn",
+      "to": "plotter",
+      "label": "이웃 · 경계",
+      "fromSide": "right",
+      "toSide": "top",
+      "via": [
+        [
+          960,
+          278
+        ]
+      ]
+    },
+    {
+      "id": "draw-curve",
+      "from": "evaluation",
+      "to": "plotter",
+      "label": "k 곡선"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "고정 학습 경로",
+      "items": [
+        "train 모드가 라벨, 기준값, 스케일러를 model/에 한 번만 저장",
+        "--overwrite 없이는 덮어쓰지 않음",
+        "predict·evaluate는 저장값만 읽고 다시 계산하지 않음"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "KNN 예측",
+      "items": [
+        "학습 평균·표준편차로 표준화한 뒤 거리 계산",
+        "가까운 k개 다수결, 동점이면 가장 가까운 이웃의 그룹",
+        "load_model().predict(df, k)로 다른 프로젝트에서 호출"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "평가 주의",
+      "items": [
+        "split은 label 비율을 유지하며 data/에 저장",
+        "test 행이 학습 데이터에 있으면 [warn] 출력",
+        "공정한 평가는 *_train.csv로 train 후 *_test.csv로 evaluate"
+      ]
+    }
+  ]
+}

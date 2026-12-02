@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>수리부속 재고관리</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <strong id="app-title"></strong>
+    <nav id="nav"></nav>
+  </header>
+  <div id="toast" class="toast" hidden></div>
+
+  <main>
+    <section id="data">
+      <h2 data-text="data.heading"></h2>
+      <div id="retrain-banner" class="banner warn" hidden>
+        <span data-text="data.retrainBanner"></span>
+        <button id="retrain-btn" data-text="data.retrainButton"></button>
+      </div>
+      <div id="retrain-progress" class="banner info" hidden>
+        <div id="retrain-msg"></div>
+        <div class="bar"><div id="retrain-bar"></div></div>
+      </div>
+      <div class="two-col">
+        <div>
+          <h3 data-text="data.trainTitle"></h3>
+          <div id="train-table"></div>
+          <div class="actions">
+            <label class="button"><span data-text="data.upload"></span><input type="file" accept=".csv" data-role="train" hidden></label>
+          </div>
+        </div>
+        <div>
+          <h3 data-text="data.testTitle"></h3>
+          <p class="muted small" data-text="data.testActiveNote"></p>
+          <div id="test-table"></div>
+          <div class="actions">
+            <label class="button"><span data-text="data.upload"></span><input type="file" accept=".csv" data-role="test" hidden></label>
+            <a class="button ghost" href="/api/template" data-text="data.template"></a>
+          </div>
+        </div>
+      </div>
+      <div id="upload-report"></div>
+    </section>
+
+    <div class="stale-banner banner warn" hidden data-text="staleBanner"></div>
+    <section id="test">
+      <h2 data-text="test.heading"></h2>
+      <div class="step"><h3 data-text="test.steps.0"></h3><div id="test-check"></div></div>
+      <div class="step">
+        <h3 data-text="test.steps.1"></h3>
+        <p id="split-line" class="interpret"></p>
+        <label class="toggle"><input type="checkbox" id="changed-only"> <span data-text="test.changedOnly"></span></label>
+        <div id="split-legend" class="muted small"></div>
+        <div class="chart-box tall"><canvas id="test-scatter"></canvas></div>
+        <h4 data-text="test.crossTitle"></h4>
+        <div id="crosstab"></div>
+      </div>
+      <div class="step">
+        <h3 data-text="test.steps.2"></h3>
+        <div id="model-flow" class="model-flow"></div>
+        <p class="interpret" data-text="test.modelLine"></p>
+      </div>
+      <div class="step">
+        <h3 data-text="test.steps.3"></h3>
+        <button id="validate-btn" class="primary" data-text="test.run"></button>
+        <span id="validate-note" class="muted small"></span>
+        <div id="validate-result" hidden>
+          <p id="result-line" class="interpret"></p>
+          <p id="current-note" class="muted small"></p>
+          <div id="result-cards" class="cards four"></div>
+          <h4 data-text="test.compareTitle"></h4>
+          <div id="compare-table"></div>
+          <p class="muted small" data-text="test.compareNote"></p>
+          <h4 data-text="test.chartTitle"></h4>
+          <div class="chart-box"><canvas id="group-chart"></canvas></div>
+          <h4 data-text="test.tableTitle"></h4>
+          <div class="filters">
+            <select id="filter-group"></select>
+            <a id="download-csv" class="button ghost" data-text="test.download"></a>
+          </div>
+          <h4 data-text="test.tableHeads.copy"></h4>
+          <p id="table-summary-copy" class="interpret"></p>
+          <div id="series-table-copy" class="scroll"></div>
+          <h4 data-text="test.tableHeads.standard"></h4>
+          <p id="table-summary-standard" class="interpret"></p>
+          <div id="series-table-standard" class="scroll"></div>
+        </div>
+        <h4 data-text="test.recent"></h4>
+        <ul id="recent-runs" class="runs"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/static/vendor/chart.umd.min.js"></script>
+  <script src="/static/content.js"></script>
+  <script src="/static/charts.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

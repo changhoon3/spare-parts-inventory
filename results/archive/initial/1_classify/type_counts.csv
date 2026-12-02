@@ -1,0 +1,5 @@
+﻿demand_type,train,test
+HighFOC_HighVar,170,171
+LowFOC_HighVar,263,252
+LowFOC_LowVar,679,690
+HighFOC_LowVar,688,687
