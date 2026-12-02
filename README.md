@@ -104,7 +104,7 @@ K 낮음 │ 가 (Q2) 263개 → SafetyBase  │ 다 (Q3) 679개 → BaseStock
 데이터(`data/`)와 계산 결과(`results/`)가 저장소에 함께 들어 있어서, **받자마자 결과를 보거나 웹 화면을 띄울 수 있습니다.** 다시 계산할 필요는 없습니다.
 
 ```bash
-git clone https://github.com/changhoon3/-.git spare-parts-inventory   # 저장소 이름이 '-'라서 받을 폴더 이름을 지정
+git clone https://github.com/changhoon3/spare-parts-inventory.git
 cd spare-parts-inventory
 pip install -r requirements.txt            # Python 3.10 이상
 python -m uvicorn web_app:app --host 127.0.0.1 --port 8000   # 웹 화면 → http://127.0.0.1:8000
